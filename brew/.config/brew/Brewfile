@@ -23,7 +23,7 @@ brew "stow"
 brew "tmux"
 brew "starship"
 brew "autojump"
-brew "neofetch"
+brew "fastfetch"
 brew "bat"
 brew "fd"
 # brew "exa" # not maintained by brew
@@ -45,7 +45,7 @@ brew "chezmoi"
 brew "mas"
 brew "bitwarden-cli"
 brew "lazygit"
-brew "tldr"
+brew "tealdeer"
 brew "age"
 brew "yt-dlp"
 brew "mpv"
@@ -73,7 +73,6 @@ brew "ffmpeg"
 brew "zellij"
 brew "mise"
 brew "bob"
-brew "gemini-cli"
 cask "codex"
 cask "copilot-cli"
 brew "gh"
@@ -89,7 +88,7 @@ brew "ccache"
 # Tools/Utilities
 cask "raycast", args: { no_quarantine: true }
 cask "numi", args: { no_quarantine: true }
-cask "balenaetcher", args: { no_quarantine: true }
+cask "etcher", args: { no_quarantine: true }
 cask "audacity", args: { no_quarantine: true }
 # cask "zerotier-one", args: { no_quarantine: true }
 cask "syncthing-app", args: { no_quarantine: true }
@@ -105,6 +104,7 @@ cask "itsycal", args: { no_quarantine: true }
 cask "meld", args: { no_quarantine: true }
 cask "jordanbaird-ice@beta", args: { no_quarantine: true }
 cask "bloom", args: { no_quarantine: true }
+cask "thaw", args: { no_quarantine: true }
 # cask "y3owk1n/tap/neru", asgs: { no_quarantine: true }
 
 # Productivity

@@ -27,6 +27,7 @@ theme = tokyonight
 macos-titlebar-style = tabs
 macos-titlebar-proxy-icon = hidden
 macos-option-as-alt = true
+window-theme = dark
 
 keybind = shift+enter=text:\x1b\r
 

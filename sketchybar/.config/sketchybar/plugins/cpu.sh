@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 
-usage=$(top -l 1 -n 0 2>/dev/null | awk '/CPU usage/ {gsub("%", "", $3); print int($3 + $5); exit}')
+PLUGIN_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}/plugins"
 
-# Fallback for systems where top is unavailable to the SketchyBar process.
-if [ -z "$usage" ]; then
-  usage=$(ps -A -o %cpu= 2>/dev/null | awk '{sum += $1} END {print int(sum + 0.5)}')
-fi
-[ -z "$usage" ] && usage=0
+usage=$("$PLUGIN_DIR/cpu_helper" 2>/dev/null) || exit 0
+
+[[ "$usage" =~ ^[0-9]+$ ]] || exit 0
 
 color=0xFFE6EAF2
-[ "$usage" -ge 70 ] && color=0xFFEED49F
-[ "$usage" -ge 90 ] && color=0xFFED8796
-sketchybar --set "$NAME" label="${usage}%" label.color="$color"
+(( usage >= 70 )) && color=0xFFEED49F
+(( usage >= 90 )) && color=0xFFED8796
+
+sketchybar --set "${NAME:-cpu}" \
+  label="${usage}%" \
+  label.color="$color"
